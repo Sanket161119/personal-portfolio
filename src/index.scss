@@ -1,7 +1,11 @@
+*{
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+}
 body{
   height: 100vh;
   background: #161513;
   color: white;
   font-family: 'outfit';
-  user-select: none;
 }
