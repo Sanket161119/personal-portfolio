@@ -1,8 +1,29 @@
-# React + Vite
+# Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the portfolio UI and its Python API:
 
-Currently, two official plugins are available:
+```text
+frontend/  React and Vite application
+backend/   FastAPI application
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
+
+Start the frontend in one terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Start the backend in another terminal:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Configure local backend settings in `backend/.env` using `backend/.env.example` as a reference. Do not commit `.env` or other secrets.

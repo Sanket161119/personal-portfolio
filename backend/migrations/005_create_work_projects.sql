@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS work_projects (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    slug VARCHAR(100) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    subtitle VARCHAR(200),
+    category VARCHAR(100) NOT NULL,
+    project_type VARCHAR(20) NOT NULL
+        CHECK (project_type IN ('professional', 'personal')),
+    client VARCHAR(150) NOT NULL,
+    domain VARCHAR(150),
+    role VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    overview TEXT,
+    challenge TEXT,
+    solution TEXT,
+    key_features JSONB NOT NULL DEFAULT '[]',
+    contributions JSONB NOT NULL DEFAULT '[]',
+    business_impact TEXT,
+    technologies JSONB NOT NULL DEFAULT '[]',
+    accent VARCHAR(20) NOT NULL DEFAULT '',
+    display_order INTEGER NOT NULL UNIQUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

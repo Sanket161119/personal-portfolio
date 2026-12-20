@@ -1,0 +1,2 @@
+"""Personal portfolio backend application."""
+
