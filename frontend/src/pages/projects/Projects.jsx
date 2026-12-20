@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useSelector } from "react-redux";
-import { useCardReveal } from "../../components/motion/useCardReveal";
 import Loader from "../../components/loader/Loader";
 import appService from "../../services/appService";
 import {
@@ -12,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../../components/ui/dialog";
-import "../../components/motion/cardAnimations.scss";
 import emusaProjectImage from "../../assets/images/emusa_project.png";
 import bobcatProjectImage from "../../assets/images/bobcat_project.png";
 import nbeProjectImage from "../../assets/images/nbe_project.png";
@@ -146,10 +144,6 @@ const Projects = () => {
     activeFilter === "all"
       ? projects
       : projects.filter((project) => project.project_type === activeFilter);
-  const [previewRef, previewsVisible] = useCardReveal({
-    itemCount: visibleProjects.length,
-  });
-
   return (
     <main className="relative flex-1 overflow-hidden text-[#eef0f7]">
       <Loader
@@ -160,7 +154,7 @@ const Projects = () => {
         className="pointer-events-none absolute top-0 left-1/2 h-160 w-full max-w-275 -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_0,rgba(117,91,185,0.13),transparent_66%)]"
       />
       <div className="relative mx-auto w-full px-6 pt-20 pb-28 sm:px-10 lg:px-14 max-[800px]:pt-16 max-[800px]:pb-20 max-[480px]:pt-12 max-[480px]:pb-16">
-        <header className="flex flex-col items-start">
+        <header className="flex flex-col items-start gap-2.5">
           <div className="flex w-full items-center justify-between gap-5">
             <p className="inline-flex items-center gap-2.5 text-[11px] leading-normal font-[650] tracking-[0.14em] text-[#b7a0f7] uppercase max-[480px]:gap-1.75 max-[480px]:text-[9px] max-[480px]:tracking-widest">
               <span className="h-px w-7 bg-violet-300/70" />
@@ -239,7 +233,7 @@ const Projects = () => {
               </button>
             </div>
           )}
-          <div ref={previewRef}>
+          <div>
             {visibleProjects.map((project, index) => {
               const accent =
                 accentStyles[project.accent] || accentStyles.violet;
@@ -316,29 +310,10 @@ const Projects = () => {
                       <div className="w-full max-w-140 overflow-hidden rounded-xl">
                         <img
                           alt={`${project.name} project preview`}
-                          className={`card-unfold aspect-video w-full object-cover ${
-                            previewsVisible ? "is-visible" : ""
-                          }`}
+                          className="aspect-video w-full object-cover"
                           decoding="async"
                           loading="lazy"
                           src={projectImage}
-                          style={{
-                            "--motion-delay": `${index * 170}ms`,
-                            "--motion-x": `${
-                              index === 0
-                                ? "-70px"
-                                : index === 2
-                                  ? "70px"
-                                  : "0px"
-                            }`,
-                            "--motion-tilt": `${
-                              index === 0
-                                ? "-7deg"
-                                : index === 2
-                                  ? "7deg"
-                                  : "0deg"
-                            }`,
-                          }}
                         />
                       </div>
                     </div>

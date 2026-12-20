@@ -52,7 +52,7 @@ const Notification = () => {
           </ToastPrimitive.Close>
         </ToastPrimitive.Root>
       )}
-      <ToastPrimitive.Viewport className="fixed top-4 right-4 z-[2147483647] flex w-[calc(100%-32px)] max-w-sm flex-col gap-2 outline-none" />
+      <ToastPrimitive.Viewport className="fixed top-4 right-4 z-2147483647 flex w-[calc(100%-32px)] max-w-sm flex-col gap-2 outline-none" />
     </ToastPrimitive.Provider>
   );
 
