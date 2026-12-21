@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes.portfolio import router as portfolio_router
 from app.api.routes.work import router as work_router
+from app.api.routes.contact import router as contact_router
 
 
 
@@ -16,7 +17,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
     ],
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -31,6 +32,7 @@ async def http_exception_handler(request: Request, exception: HTTPException) -> 
 
 app.include_router(portfolio_router)
 app.include_router(work_router)
+app.include_router(contact_router)
 
 
 @app.get("/health")

@@ -18,6 +18,7 @@ import prismProjectImage from "../../assets/images/prism_project.png";
 import pgpProjectImage from "../../assets/images/pgp_project.png";
 import pepsicoProjectImage from "../../assets/images/pepsico_project.png";
 import personal_portfolio from "../../assets/images/personal_portfolio.png";
+import Notification from "../../components/notification/Notification";
 
 const filters = [
   { label: "All projects", value: "all" },
@@ -70,6 +71,7 @@ const Projects = () => {
   const [detailsError, setDetailsError] = useState("");
   const [detailsRetry, setDetailsRetry] = useState(0);
   const isLoading = useSelector((state) => state.services.loader);
+  const { openNotification, contextHolder } = Notification();
 
   useEffect(() => {
     let active = true;
@@ -93,9 +95,15 @@ const Projects = () => {
         ) {
           throw new Error("Project list data is empty or invalid.");
         }
-        if (active) setProjects(response.data);
+        if (active) {
+          setProjects(response.data);
+          openNotification("success", "Success", "Projects loaded successfully.");
+        }
       } catch (error) {
-        if (active) setListError(error.message || "Unable to load projects.");
+        if (active) {
+          setListError(error.message || "Unable to load projects.");
+          openNotification("error", "Error", error.message || "Unable to load projects.");
+        }
       } finally {
         if (active) setListLoading(false);
       }
@@ -105,7 +113,7 @@ const Projects = () => {
     return () => {
       active = false;
     };
-  }, [listRetry]);
+  }, [openNotification, listRetry]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -145,6 +153,8 @@ const Projects = () => {
       ? projects
       : projects.filter((project) => project.project_type === activeFilter);
   return (
+    <>
+      {contextHolder}
     <main className="relative flex-1 overflow-hidden text-[#eef0f7]">
       <Loader
         isLoading={isLoading || listLoading || (Boolean(activeProject) && detailsLoading)}
@@ -156,18 +166,18 @@ const Projects = () => {
       <div className="relative mx-auto w-full px-6 pt-20 pb-28 sm:px-10 lg:px-14 max-[800px]:pt-16 max-[800px]:pb-20 max-[480px]:pt-12 max-[480px]:pb-16">
         <header className="flex flex-col items-start gap-2.5">
           <div className="flex w-full items-center justify-between gap-5">
-            <p className="inline-flex items-center gap-2.5 text-[11px] leading-normal font-[650] tracking-[0.14em] text-[#b7a0f7] uppercase max-[480px]:gap-1.75 max-[480px]:text-[9px] max-[480px]:tracking-widest">
-              <span className="h-px w-7 bg-violet-300/70" />
+            <p className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-violet-300">
+              <span aria-hidden="true" className="h-px w-7 bg-violet-300/70" />
               Work / Selected projects
             </p>
           </div>
-          <h1 className="mt-8 max-w-205 text-[clamp(42px,6vw,66px)] leading-[1.04] font-[620] tracking-[-0.065em] text-[#f5f4f8] max-[800px]:max-w-165 max-[800px]:text-[clamp(42px,7.5vw,58px)] max-[480px]:mt-6 max-[480px]:text-[clamp(37px,10vw,47px)] max-[480px]:leading-[1.08]">
+          <h1 className="mt-8 max-w-205 text-[clamp(2.75rem,5.2vw,4.75rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-white max-[800px]:max-w-165 max-[480px]:mt-6">
             Engineering clarity for
             <span className="block bg-[linear-gradient(100deg,#d6c3ff_5%,#a587f4_57%,#718df8)] bg-clip-text text-transparent">
               complex workflows.
             </span>
           </h1>
-          <p className="mt-5 max-w-152.5 text-[15px] leading-[1.8] text-[#aab4c8] max-[480px]:mt-3.75 max-[480px]:text-[13px] max-[480px]:leading-[1.75]">
+          <p className="mt-5 max-w-152.5 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 max-[480px]:mt-3.75">
             Thoughtful frontend work across enterprise products, data-rich
             experiences and independent projects.
           </p>
@@ -456,6 +466,7 @@ const Projects = () => {
         )}
       </Dialog>
     </main>
+    </>
   );
 };
 

@@ -7,7 +7,7 @@ const menuItems = [
   { path: "/personal-portfolio/home", label: "Home" },
   { path: "/personal-portfolio/about", label: "About" },
   { path: "/personal-portfolio/work", label: "Work" },
-  { path: "/personal-portfolio/explore", label: "Explore" },
+  // { path: "/personal-portfolio/explore", label: "Explore" },
   { path: "/personal-portfolio/contact", label: "Contact" }
 ];
 

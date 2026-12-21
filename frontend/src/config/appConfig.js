@@ -3,3 +3,4 @@ export const HOME_DATA = "/home";
 export const ABOUT_DATA = "/about";
 export const WORK_LIST = "/work";
 export const WORK_DETAILS = "/work/{slug}";
+export const CONTACT = "/contact";
