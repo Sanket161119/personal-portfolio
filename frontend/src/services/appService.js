@@ -1,5 +1,5 @@
 import httpLayer from "./httpClient";
-import { HOME_DATA, ABOUT_DATA, WORK_LIST, WORK_DETAILS } from "../config/appConfig";
+import { HOME_DATA, ABOUT_DATA, WORK_LIST, WORK_DETAILS, CONTACT } from "../config/appConfig";
 
 const appService = {
   getHomeData: () => httpLayer.getRequest(HOME_DATA),
@@ -7,6 +7,8 @@ const appService = {
   getWorkList: () => httpLayer.getRequest(WORK_LIST),
   getWorkDetails: (slug) =>
     httpLayer.getRequest(WORK_DETAILS.replace("{slug}", encodeURIComponent(slug))),
+  sendContact: (formData) => 
+    httpLayer.postRequest(CONTACT, formData, { timeout: 20000 }),
 };
 
 export default appService;

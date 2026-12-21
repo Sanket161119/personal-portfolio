@@ -204,7 +204,7 @@ const About = () => {
           </div>
 
           <div>
-            <p className="mb-5 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-violet-300">
+            <p className="mb-6 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-violet-300">
               <span
                 aria-hidden="true"
                 className="h-px w-7 bg-violet-300/70"

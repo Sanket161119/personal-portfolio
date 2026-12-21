@@ -128,7 +128,7 @@ const Home = () => {
             </p>
 
             <h1
-              className="text-[clamp(2.75rem,5.6vw,5rem)] font-semibold leading-[1.07] tracking-[-0.045em] text-white"
+              className="text-[clamp(2.75rem,5.2vw,4.75rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-white"
               id="home-heading"
             >
               Hi, I&apos;m {profile.name}.

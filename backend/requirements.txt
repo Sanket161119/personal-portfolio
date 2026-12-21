@@ -3,4 +3,4 @@ uvicorn
 psycopg2-binary
 python-dotenv
 httpx
-pydantic
+pydantic[email]
