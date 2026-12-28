@@ -147,13 +147,13 @@ const Footer = () => {
             <h2 className="mb-7 text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-slate-100 sm:text-[32px]">
               Let&apos;s build something together.
             </h2>
-            <a
+            <Link
               className="inline-flex h-12 items-center gap-3 rounded-2xl bg-violet-300 px-8 text-base font-semibold text-[#17122c] no-underline transition-colors hover:bg-violet-200"
-              href="mailto:shettysankshetty@gmail.com"
+              to="/personal-portfolio/contact"
             >
               Get in touch
               <Send aria-hidden="true" size={18} />
-            </a>
+            </Link>
           </div>
         </div>
 

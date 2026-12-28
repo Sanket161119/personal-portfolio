@@ -245,7 +245,7 @@ const About = () => {
                 asChild
                 className="h-12 rounded-lg border border-slate-600 bg-transparent px-5 text-sm font-medium text-slate-100 hover:border-slate-400 hover:bg-white/5"
               >
-                <a href="mailto:shettysankshetty@gmail.com">Get in touch</a>
+                <Link to="/personal-portfolio/contact">Get in touch</Link>
               </Button>
             </div>
           </div>

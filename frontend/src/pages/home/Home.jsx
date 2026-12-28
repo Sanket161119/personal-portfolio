@@ -8,6 +8,7 @@ import Notification from "../../components/notification/Notification";
 import { useSelector } from "react-redux";
 import { useCardReveal } from "../../components/motion/useCardReveal";
 import "../../components/motion/cardAnimations.scss";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   const [homeData, setHomeData] = useState(null);
@@ -176,12 +177,12 @@ const Home = () => {
                 LinkedIn <ArrowUpRight aria-hidden="true" size={14} />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a
+              <Link
                 className="inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-violet-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
-                href="mailto:shettysankshetty@gmail.com"
+                to="/personal-portfolio/contact"
               >
                 Get in touch <ArrowRight aria-hidden="true" size={14} />
-              </a>
+              </Link>
             </div>
           </div>
 
