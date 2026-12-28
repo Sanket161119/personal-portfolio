@@ -244,7 +244,7 @@ const Contact = () => {
             disabled={isSubmitting}
             className="h-12 rounded-lg bg-violet-300 px-5 text-sm font-semibold text-[#17122c] hover:bg-violet-200 focus-visible:ring-violet-300/50"
           >
-            Send message <Send aria-hidden="true" size={16} />
+            {isSubmitting ? "Sending..." : "Send message"} <Send aria-hidden="true" size={16} />
           </Button>
           </div>
         </form>
