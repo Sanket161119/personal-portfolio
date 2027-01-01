@@ -1,7 +1,5 @@
 import axios from "axios";
 import { BASE_URL } from "../config/appConfig.js";
-import store from "../store/index.js";
-import { addLoader } from "../store/slices/loadingSlice.js";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
@@ -13,13 +11,10 @@ axios.defaults.withCredentials = true;
 axiosInstance.interceptors.request.use(
   (req) => {
     console.log("Request initiated:", req.url);
-    setTimeout(()=>{})
-    store.dispatch(addLoader(true));
     return req;
   },
   (error) => {
     console.error("Request interceptor error:", error);
-    store.dispatch(addLoader(false));
     return Promise.reject(new Error(`Request error: ${error.message}`));
   }
 );
@@ -28,15 +23,11 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => {
     console.log("Response received from:", response.config.url);
-    setTimeout(() => {
-      store.dispatch(addLoader(false));
-    }, 500);
-    
     return response.data;
   },
   (error) => {
+    if (axios.isCancel(error)) return Promise.reject(error);
     console.error("Response error:", error);
-    store.dispatch(addLoader(false));
     
     const errorMessage = error.response
       ? error.response.data?.message || error.response.statusText || error.message
@@ -53,6 +44,7 @@ const httpLayer = {
         console.log("Response is coming", response);
         return response;
       } catch (error) {
+        if (axios.isCancel(error)) throw error;
         console.error(`GET request failed for ${url}:`, error);
         throw error;
       }

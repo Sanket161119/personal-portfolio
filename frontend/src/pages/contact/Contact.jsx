@@ -1,7 +1,5 @@
-import Loader from "../../components/loader/Loader";
 import Notification from "../../components/notification/Notification";
 import { useState } from "react";
-import { useSelector } from "react-redux";
 import globalNetwork from "../../assets/images/global_nw_hub.png";
 import { BriefcaseBusiness, Layers, MessageCircle, Send, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,7 +15,6 @@ const Contact = () => {
     category: "",
   });
   const { openNotification, contextHolder } = Notification();
-  const isLoading = useSelector((state) => state.services.loader);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -91,7 +88,6 @@ const Contact = () => {
   return (
     <>
       {contextHolder}
-      <Loader  isLoading={isLoading}/>
       <main className="mx-auto items-center max-w-7xl grid w-full gap-12 px-6 py-16 lg:grid-cols-2 lg:items-start lg:px-14">
         <section>
           <p className="mb-6 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-violet-300">
@@ -109,9 +105,11 @@ const Contact = () => {
             src={globalNetwork}
             alt="Global connections centered on Bengaluru, India"
             className="mt-8 w-full"
+            decoding="async"
           />
         </section>
         <form
+          aria-busy={isSubmitting}
           className="rounded-2xl border border-white/10 bg-white/5 p-6" noValidate
           onSubmit={handleSubmit}
         >

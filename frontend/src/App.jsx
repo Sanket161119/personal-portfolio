@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import {
   BrowserRouter as Router,
@@ -39,10 +39,8 @@ function App() {
 
   return (
     <Router>
-      <Suspense
-        fallback={null}
-      >
-        <Routes>
+      <Routes>
+        <Route element={<MainLayout />}>
           <Route
             path="/personal-portfolio/"
             element={<Navigate replace to="/personal-portfolio/home" />}
@@ -63,11 +61,11 @@ function App() {
             <Route
               key={path}
               path={path}
-              element={<MainLayout>{element}</MainLayout>}
+              element={element}
             />
           ))}
-        </Routes>
-      </Suspense>
+        </Route>
+      </Routes>
       {showBackToTop && (
         <Button
           aria-label="Back to top"
