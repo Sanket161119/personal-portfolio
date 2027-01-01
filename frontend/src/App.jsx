@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import {
   BrowserRouter as Router,
@@ -7,13 +7,13 @@ import {
   Navigate,
 } from "react-router-dom";
 import { Button } from "./components/ui/button";
-import Home from "./pages/home/Home";
-import About from "./pages/about/About";
-import Projects from "./pages/projects/Projects";
 import MainLayout from "./layouts/MainLayout";
-import Explore from "./pages/explore/Explore";
-import Contact from "./pages/contact/Contact";
 
+const Home = lazy(() => import("./pages/home/Home"));
+const About = lazy(() => import("./pages/about/About"));
+const Projects = lazy(() => import("./pages/projects/Projects"));
+const Explore = lazy(() => import("./pages/explore/Explore"));
+const Contact = lazy(() => import("./pages/contact/Contact"));
 const routes = [
   { path: "/personal-portfolio/home", element: <Home /> },
   { path: "/personal-portfolio/about", element: <About /> },
@@ -39,31 +39,35 @@ function App() {
 
   return (
     <Router>
-      <Routes>
-        <Route
-          path="/personal-portfolio/"
-          element={<Navigate replace to="/personal-portfolio/home" />}
-        />
-        <Route
-          path="/"
-          element={<Navigate replace to="/personal-portfolio/home" />}
-        />
-        <Route
-          path="/personal-portfolio/login"
-          element={<Navigate replace to="/personal-portfolio/home" />}
-        />
-        <Route
-          path="/personal-portfolio/signup"
-          element={<Navigate replace to="/personal-portfolio/home" />}
-        />
-        {routes.map(({ path, element }) => (
+      <Suspense
+        fallback={null}
+      >
+        <Routes>
           <Route
-            key={path}
-            path={path}
-            element={<MainLayout>{element}</MainLayout>}
+            path="/personal-portfolio/"
+            element={<Navigate replace to="/personal-portfolio/home" />}
           />
-        ))}
-      </Routes>
+          <Route
+            path="/"
+            element={<Navigate replace to="/personal-portfolio/home" />}
+          />
+          <Route
+            path="/personal-portfolio/login"
+            element={<Navigate replace to="/personal-portfolio/home" />}
+          />
+          <Route
+            path="/personal-portfolio/signup"
+            element={<Navigate replace to="/personal-portfolio/home" />}
+          />
+          {routes.map(({ path, element }) => (
+            <Route
+              key={path}
+              path={path}
+              element={<MainLayout>{element}</MainLayout>}
+            />
+          ))}
+        </Routes>
+      </Suspense>
       {showBackToTop && (
         <Button
           aria-label="Back to top"
@@ -72,7 +76,7 @@ function App() {
           size="icon"
           type="button"
         >
-          <ArrowUp aria-hidden="true" className="size-5 animate-bounce"/>
+          <ArrowUp aria-hidden="true" className="size-5 animate-bounce" />
         </Button>
       )}
     </Router>
