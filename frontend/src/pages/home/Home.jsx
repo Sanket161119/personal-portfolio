@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText, RefreshCw, TriangleAlert } from "lucide-react";
 import { Button } from "../../components/ui/button";
-import codeSnippetImage from "../../assets/images/code_snippet.png";
+import codeSnippetImage from "../../assets/images/code_snippet.webp";
 import appService from "../../services/appService";
 import Loader from "../../components/loader/Loader";
 import Notification from "../../components/notification/Notification";
-import { useSelector } from "react-redux";
 import { useCardReveal } from "../../components/motion/useCardReveal";
 import "../../components/motion/cardAnimations.scss";
 import { Link } from "react-router-dom";
@@ -14,14 +13,16 @@ const Home = () => {
   const [homeData, setHomeData] = useState(null);
   const [homeError, setHomeError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
-  const isLoading = useSelector((state) => state.services.loader);
+  const [homeLoading, setHomeLoading] = useState(true);
   const { openNotification, contextHolder } = Notification();
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
 
     const fetchHomeData = async () => {
+      setHomeLoading(true);
       try {
-        const response = await appService.getHomeData();
+        const response = await appService.getHomeData({ signal: controller.signal });
         if (active) {
           const portfolioData =
             response?.data?.profile && Array.isArray(response?.data?.projects)
@@ -47,12 +48,15 @@ const Home = () => {
           setHomeError(message);
           openNotification("error", "Error", message);
         }
+      } finally {
+        if (active) setHomeLoading(false);
       }
     };
 
     void fetchHomeData();
     return () => {
       active = false;
+      controller.abort();
     };
   }, [openNotification, retryCount]);
 
@@ -67,7 +71,7 @@ const Home = () => {
     return (
       <>
         {contextHolder}
-        <Loader isLoading={isLoading} />
+        <Loader isLoading={homeLoading} label="Loading portfolio" />
         {homeError && (
           <main
             aria-label="Portfolio loading error"
@@ -88,6 +92,7 @@ const Home = () => {
                 className="mt-6 h-10 rounded-lg bg-violet-300 px-5 text-sm font-semibold text-[#17122c] hover:bg-violet-200"
                 onClick={() => {
                   setHomeError("");
+                  setHomeLoading(true);
                   setRetryCount((count) => count + 1);
                 }}
                 type="button"
@@ -190,6 +195,9 @@ const Home = () => {
             <img
               alt="Developer profile code snippet"
               className="w-full object-contain"
+              decoding="async"
+              width={1000}
+              height={1000}
               src={codeSnippetImage}
             />
           </div>

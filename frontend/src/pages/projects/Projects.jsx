@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { useSelector } from "react-redux";
 import Loader from "../../components/loader/Loader";
 import appService from "../../services/appService";
 import {
@@ -11,13 +10,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../../components/ui/dialog";
-import emusaProjectImage from "../../assets/images/emusa_project.png";
-import bobcatProjectImage from "../../assets/images/bobcat_project.png";
-import nbeProjectImage from "../../assets/images/nbe_project.png";
-import prismProjectImage from "../../assets/images/prism_project.png";
-import pgpProjectImage from "../../assets/images/pgp_project.png";
-import pepsicoProjectImage from "../../assets/images/pepsico_project.png";
-import personal_portfolio from "../../assets/images/personal_portfolio.png";
+import emusaProjectImage from "../../assets/images/emusa_project.webp";
+import bobcatProjectImage from "../../assets/images/bobcat_project.webp";
+import nbeProjectImage from "../../assets/images/nbe_project.webp";
+import prismProjectImage from "../../assets/images/prism_project.webp";
+import pgpProjectImage from "../../assets/images/pgp_project.webp";
+import pepsicoProjectImage from "../../assets/images/pepsico_project.webp";
+import personal_portfolio from "../../assets/images/personal_portfolio.webp";
 import Notification from "../../components/notification/Notification";
 
 const filters = [
@@ -70,17 +69,17 @@ const Projects = () => {
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState("");
   const [detailsRetry, setDetailsRetry] = useState(0);
-  const isLoading = useSelector((state) => state.services.loader);
   const { openNotification, contextHolder } = Notification();
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
     setListLoading(true);
     setListError("");
 
     const fetchProjects = async () => {
       try {
-        const response = await appService.getWorkList();
+        const response = await appService.getWorkList({ signal: controller.signal });
         if (
           response?.status !== "success" ||
           !Array.isArray(response.data) ||
@@ -112,19 +111,23 @@ const Projects = () => {
     void fetchProjects();
     return () => {
       active = false;
+      controller.abort();
     };
   }, [openNotification, listRetry]);
 
   useEffect(() => {
     if (!activeProject) return;
     let active = true;
+    const controller = new AbortController();
     setDetails(null);
     setDetailsError("");
     setDetailsLoading(true);
 
     const fetchDetails = async () => {
       try {
-        const response = await appService.getWorkDetails(activeProject.slug);
+        const response = await appService.getWorkDetails(activeProject.slug, {
+          signal: controller.signal,
+        });
         if (
           response?.status !== "success" ||
           !response.data ||
@@ -145,6 +148,7 @@ const Projects = () => {
     void fetchDetails();
     return () => {
       active = false;
+      controller.abort();
     };
   }, [activeProject, detailsRetry]);
 
@@ -156,9 +160,6 @@ const Projects = () => {
     <>
       {contextHolder}
     <main className="relative flex-1 overflow-hidden text-[#eef0f7]">
-      <Loader
-        isLoading={isLoading || listLoading || (Boolean(activeProject) && detailsLoading)}
-      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-160 w-full max-w-275 -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_0,rgba(117,91,185,0.13),transparent_66%)]"
@@ -231,12 +232,16 @@ const Projects = () => {
             )}
           </div>
 
+          <Loader isLoading={listLoading} label="Loading projects" />
           {listError && (
             <div className="py-8 text-sm text-rose-300" role="alert">
               <p>{listError}</p>
               <button
                 className="mt-3 underline"
-                onClick={() => setListRetry((count) => count + 1)}
+                onClick={() => {
+                  setListLoading(true);
+                  setListRetry((count) => count + 1);
+                }}
                 type="button"
               >
                 Retry
@@ -366,6 +371,7 @@ const Projects = () => {
               </DialogDescription>
             </DialogHeader>
             <DialogBody>
+              <Loader isLoading={detailsLoading} label="Loading case study" />
               {detailsError && (
                 <div className="text-sm text-rose-300" role="alert">
                   <p>{detailsError}</p>

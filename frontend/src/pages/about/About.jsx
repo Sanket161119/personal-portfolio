@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from "react";
-import { useSelector } from "react-redux";
 import appService from "../../services/appService";
 import {
   ArrowRight,
@@ -17,7 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import Loader from "../../components/loader/Loader";
 import Notification from "../../components/notification/Notification";
-import profileImage from "../../assets/images/my_profile.png";
+import profileImage from "../../assets/images/my_profile.webp";
 import { Button } from "../../components/ui/button";
 import { useCardReveal } from "../../components/motion/useCardReveal";
 import "../../components/motion/cardAnimations.scss";
@@ -28,18 +27,18 @@ const About = () => {
   const [aboutError, setAboutError] = useState("");
   const [aboutLoading, setAboutLoading] = useState(true);
   const [retryCount, setRetryCount] = useState(0);
-  const isLoading = useSelector((state) => state.services.loader);
   const { openNotification, contextHolder } = Notification();
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
 
     const fetchAboutData = async () => {
       setAboutLoading(true);
       setAboutError("");
 
       try {
-        const response = await appService.getAboutData();
+        const response = await appService.getAboutData({ signal: controller.signal });
         if (!active) return;
 
         const aboutData =
@@ -97,6 +96,7 @@ const About = () => {
     void fetchAboutData();
     return () => {
       active = false;
+      controller.abort();
     };
   }, [openNotification, retryCount]);
   const focusAreas = about.focus_areas ?? [];
@@ -114,6 +114,7 @@ const About = () => {
   });
 
   useEffect(() => {
+    if (aboutLoading) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       setSkillsVisible(true);
@@ -132,13 +133,12 @@ const About = () => {
 
     if (skillsRef.current) observer.observe(skillsRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [aboutLoading]);
 
   if (!aboutLoading && aboutError && !Object.keys(about).length) {
     return (
       <>
         {contextHolder}
-        <Loader isLoading={isLoading || aboutLoading} />
         <main
           aria-label="About loading error"
           className="flex min-h-[calc(100svh-72px)] items-center justify-center px-6 py-16"
@@ -154,7 +154,10 @@ const About = () => {
             <p className="mt-3 text-sm leading-6 text-slate-400">{aboutError}</p>
             <Button
               className="mt-6 h-10 rounded-lg bg-violet-300 px-5 text-sm font-semibold text-[#17122c] hover:bg-violet-200"
-              onClick={() => setRetryCount((count) => count + 1)}
+              onClick={() => {
+                setAboutLoading(true);
+                setRetryCount((count) => count + 1);
+              }}
               type="button"
             >
               <RefreshCw aria-hidden="true" size={16} />
@@ -169,7 +172,8 @@ const About = () => {
   return (
     <>
     {contextHolder}
-    <Loader isLoading={isLoading || aboutLoading} />
+    <Loader isLoading={aboutLoading} label="Loading about information" />
+    {!aboutLoading && (
     <main
       className="relative overflow-hidden bg-transparent text-slate-100"
       id="about"
@@ -188,6 +192,9 @@ const About = () => {
             <img
               alt="Sanket Shetty"
               className="aspect-4/5 w-full rounded-2xl object-cover object-top"
+              decoding="async"
+              width={800}
+              height={1029}
               src={profileImage}
             />
             {about.availability && (
@@ -430,6 +437,7 @@ const About = () => {
         )}
       </div>
     </main>
+    )}
     </>
   );
 };

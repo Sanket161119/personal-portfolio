@@ -1,0 +1,33 @@
+.portfolio-loader {
+  display: flex;
+  gap: 0.3em;
+}
+
+.portfolio-loader__circle {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #b499ff;
+  animation: portfolio-loader-jump 2s infinite;
+}
+
+.portfolio-loader__circle:nth-child(2n) {
+  animation-delay: 300ms;
+  background: #e499ff;
+}
+
+.portfolio-loader__circle:nth-child(3n) {
+  animation-delay: 600ms;
+}
+
+@keyframes portfolio-loader-jump {
+  0%, 50%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-15px) scale(0.5); }
+  75% { transform: translateY(5px) scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-loader__circle {
+    animation: none;
+  }
+}
